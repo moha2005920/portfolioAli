@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>على السيد عليوه · مطير 305</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Animate.css (additional animations) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Cairo", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #0a0f1e 0%,
+          #1a2a2a 50%,
+          #0b1120 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+        color: #fff;
+      }
+
+      /* animated gradient orb background */
+      .bg-orb {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.5;
+        animation: floatOrb 20s infinite alternate ease-in-out;
+      }
+
+      .orb1 {
+        width: 500px;
+        height: 500px;
+        background: #e8b55a;
+        top: -150px;
+        left: -150px;
+        animation-duration: 25s;
+      }
+
+      .orb2 {
+        width: 600px;
+        height: 600px;
+        background: #c97e2c;
+        bottom: -200px;
+        right: -200px;
+        animation-duration: 30s;
+        animation-delay: -5s;
+      }
+
+      .orb3 {
+        width: 400px;
+        height: 400px;
+        background: #b96f1a;
+        top: 40%;
+        right: 20%;
+        animation-duration: 18s;
+        animation-delay: -2s;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(60px, 60px) scale(1.2);
+        }
+      }
+
+      /* main container */
+      .container {
+        position: relative;
+        z-index: 10;
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 2rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* modern navigation */
+      nav {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding: 1rem 0;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid rgba(232, 181, 90, 0.3);
+        backdrop-filter: blur(10px);
+        animation: slideDown 0.6s ease-out;
+      }
+
+      nav a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+        border-radius: 40px;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      nav a i {
+        font-size: 1.1rem;
+        transition: transform 0.2s;
+      }
+
+      nav a:hover {
+        background: rgba(232, 181, 90, 0.25);
+        color: #e8b55a;
+        transform: translateY(-2px);
+      }
+
+      nav a:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      /* header content */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 3rem;
+        margin-top: 2rem;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+
+      .text {
+        flex: 1;
+        min-width: 280px;
+      }
+
+      .greeting {
+        font-size: 1.2rem;
+        color: #e8b55a;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(232, 181, 90, 0.15);
+        padding: 0.3rem 1rem;
+        border-radius: 40px;
+        backdrop-filter: blur(4px);
+        animation: pulseLight 2s infinite;
+      }
+
+      @keyframes pulseLight {
+        0% {
+          box-shadow: 0 0 0 0 rgba(232, 181, 90, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(232, 181, 90, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(232, 181, 90, 0);
+        }
+      }
+
+      .text h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffffff, #e8b55a, #c97e2c);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      .name-glow {
+        font-size: 3.2rem;
+        font-weight: 800;
+        margin: 0.5rem 0;
+        position: relative;
+        display: inline-block;
+      }
+
+      .name-glow span {
+        background: linear-gradient(120deg, #e8b55a, #ffd966, #e8b55a);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: shimmerText 3s infinite linear;
+        background-size: 200% auto;
+      }
+
+      @keyframes shimmerText {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .bio {
+        margin-top: 1.8rem;
+        line-height: 1.7;
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(8px);
+        padding: 1.5rem;
+        border-radius: 32px;
+        border: 1px solid rgba(232, 181, 90, 0.3);
+        transition: all 0.3s;
+      }
+
+      .bio:hover {
+        border-color: #e8b55a;
+        transform: scale(1.01);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      }
+
+      .bio span {
+        color: #e8b55a;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .tribe-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #2c4a3e, #1a3a2e);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        margin-top: 1rem;
+        font-weight: 600;
+        border: 1px solid #e8b55a;
+      }
+
+      /* social badges style */
+      .social-mini {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .social-btn {
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+        padding: 0.7rem 1.2rem;
+        border-radius: 50px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid rgba(232, 181, 90, 0.4);
+      }
+
+      .social-btn i {
+        font-size: 1.3rem;
+        transition: transform 0.2s;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-5px) scale(1.02);
+        background: rgba(232, 181, 90, 0.25);
+        border-color: #e8b55a;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .social-btn:hover i {
+        transform: scale(1.15) rotate(8deg);
+      }
+
+      /* image section */
+      .image {
+        flex: 0.8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 260px;
+        animation: floatImage 4s infinite alternate ease-in-out;
+      }
+
+      .image-frame {
+        position: relative;
+        width: 320px;
+        height: 320px;
+        border-radius: 35% 65% 40% 60% / 55% 35% 65% 45%;
+        background: linear-gradient(135deg, #e8b55a, #b96f1a);
+        padding: 5px;
+        animation: morphing 8s infinite alternate;
+        box-shadow: 0 25px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        transition: all 0.4s;
+      }
+
+      .image-frame:hover img {
+        transform: scale(1.02);
+        filter: brightness(1.05);
+      }
+
+      @keyframes morphing {
+        0% {
+          border-radius: 35% 65% 40% 60% / 55% 35% 65% 45%;
+        }
+        50% {
+          border-radius: 60% 40% 55% 45% / 45% 55% 40% 60%;
+        }
+        100% {
+          border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+        }
+      }
+
+      @keyframes floatImage {
+        0% {
+          transform: translateY(0px);
+        }
+        100% {
+          transform: translateY(-15px);
+        }
+      }
+
+      /* info cards */
+      .info-cards {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 4rem;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+      }
+
+      .card-item {
+        background: rgba(20, 25, 35, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 1.2rem 1.8rem;
+        border-radius: 40px;
+        text-align: center;
+        border: 1px solid rgba(232, 181, 90, 0.3);
+        transition: all 0.3s;
+        min-width: 160px;
+        cursor: pointer;
+      }
+
+      .card-item i {
+        font-size: 2rem;
+        color: #e8b55a;
+        margin-bottom: 0.5rem;
+        display: inline-block;
+      }
+
+      .card-item h4 {
+        font-size: 1rem;
+        font-weight: 500;
+        opacity: 0.9;
+      }
+
+      .card-item .number {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #ffd966;
+      }
+
+      .card-item:hover {
+        transform: translateY(-8px) scale(1.02);
+        background: rgba(232, 181, 90, 0.2);
+        border-color: #e8b55a;
+      }
+
+      /* fun element - spinning badge */
+      .fun-badge {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #e8b55a;
+        color: #1a2a2a;
+        padding: 12px 18px;
+        border-radius: 50px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        z-index: 99;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        animation: bounceRotate 2s infinite;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      @keyframes bounceRotate {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(5deg);
+        }
+      }
+
+      .fun-badge:hover {
+        animation: none;
+        transform: scale(1.05);
+        background: #ffd966;
+      }
+
+      /* floating confetti effect */
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #e8b55a;
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      /* footer */
+      footer {
+        margin-top: 4rem;
+        text-align: center;
+        padding: 1.5rem;
+        border-top: 1px solid rgba(232, 181, 90, 0.3);
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* animations */
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* responsive */
+      @media (max-width: 850px) {
+        header {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .text {
+          text-align: center;
+        }
+        .social-mini {
+          justify-content: center;
+        }
+        nav {
+          justify-content: center;
+        }
+        .image-frame {
+          width: 260px;
+          height: 260px;
+        }
+        .text h1 {
+          font-size: 2.5rem;
+        }
+        .name-glow {
+          font-size: 2.3rem;
+        }
+        .fun-badge {
+          bottom: 10px;
+          right: 10px;
+          padding: 8px 12px;
+          font-size: 0.7rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 1rem;
+        }
+        .bio {
+          padding: 1rem;
+          font-size: 1rem;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0f1e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e8b55a;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-orb">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+
+    <div class="container">
+      <!-- navigation مع الروابط الجديدة -->
+      <nav>
+        <a
+          target="_blank"
+          href="https://www.instagram.com/ali_sayed_305?igsh=MW52eml4a3Z0NjFnZg=="
+        >
+          <i class="fab fa-instagram"></i> إنستغرام
+        </a>
+        <a target="_blank" href="https://www.facebook.com/share/18Da2NxGGX/">
+          <i class="fab fa-facebook-f"></i> فيسبوك
+        </a>
+        <a
+          target="_blank"
+          href="https://www.tiktok.com/@ali.khemsan?_r=1&_t=ZS-94qaBVWL0SL"
+        >
+          <i class="fab fa-tiktok"></i> تيك توك
+        </a>
+        <a href="#"> <i class="fas fa-users"></i> قبيلة مطير 305 </a>
+        <a href="#"> <i class="fas fa-crown"></i> الفخر </a>
+      </nav>
+
+      <header>
+        <div class="text">
+          <div class="greeting animate__animated animate__tada">
+            <i class="fas fa-hand-peace"></i> مرحباً! أهلاً بك
+          </div>
+          <h1>أنا</h1>
+          <div class="name-glow">
+            <span>على السيد عليوه</span>
+          </div>
+          <div class="bio">
+            <span>✨ مرحباً،</span> أنا علي السيد عليوه، عمري 16 سنة، من قبيلة
+            <strong class="tribe-name" style="color: #e8b55a">مطير</strong>
+            العريقة.<br />
+            رمز قبيلتي <strong>305</strong>، وأفتخر بأصولي وأسعى لتحقيق أحلامي.
+          </div>
+          <div class="tribe-badge">
+            <i class="fas fa-tree"></i> قبيلة مطير · الرقم 305
+            <i class="fas fa-hashtag"></i>
+          </div>
+          <div class="social-mini">
+            <a
+              class="social-btn"
+              target="_blank"
+              href="https://www.instagram.com/ali_sayed_305?igsh=MW52eml4a3Z0NjFnZg=="
+            >
+              <i class="fab fa-instagram"></i> إنستقرامي
+            </a>
+            <a
+              class="social-btn"
+              target="_blank"
+              href="https://www.facebook.com/share/18Da2NxGGX/"
+            >
+              <i class="fab fa-facebook-f"></i> فيسبوك
+            </a>
+            <a
+              class="social-btn"
+              target="_blank"
+              href="https://www.tiktok.com/@ali.khemsan?_r=1&_t=ZS-94qaBVWL0SL"
+            >
+              <i class="fab fa-tiktok"></i> تيك توك
+            </a>
+          </div>
+        </div>
+
+        <div class="image">
+          <div class="image-frame">
+            <img
+              src="Screenshot 2026-03-20 150228.png"
+              alt="على السيد عليوه - مطير 305"
+            />
+          </div>
+        </div>
+      </header>
+
+      <div class="info-cards">
+        <div
+          class="card-item"
+          onclick="showMessage('🏆 قبيلة مطير: أصالة وفخر! الرقم 305')"
+        >
+          <i class="fas fa-flag-checkered"></i>
+          <div class="number">قبيلة مطير</div>
+          <h4>رقم القبيلة: 305</h4>
+        </div>
+        <div
+          class="card-item"
+          onclick="showMessage('💪 أنا الأساس والباقي كله شنط واكياس! 😎')"
+        >
+          <i class="fas fa-star"></i>
+          <div class="number">أنا الأساس</div>
+          <h4>والباقي كله شنط واكياس</h4>
+        </div>
+        <div
+          class="card-item"
+          onclick="showMessage('🎂 16 سنة وعمري مليء بالطموح والحماس! 🚀')"
+        >
+          <i class="fas fa-heart" style="color: #ff6b6b"></i>
+          <div class="number">16 سنة</div>
+          <h4>عمر مليء بالطموح</h4>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          <i class="fas fa-crown" style="color: #e8b55a"></i> على السيد عليوه —
+          مطير 305 <i class="fas fa-meteor"></i>
+          <i class="fas fa-desktop"></i> جميع الحقوق محفوظة © 2026
+        </p>
+      </footer>
+    </div>
+
+    <!-- Fun badge that shows funny message and confetti -->
+    <div class="fun-badge" id="funButton">
+      <i class="fas fa-camel"></i> اضغط للمفاجأة!
+      <i class="fas fa-laugh-squint"></i>
+    </div>
+
+    <script>
+      // رسائل مسلية تظهر عند الضغط على البطاقات أو الزر
+      function showMessage(msg) {
+        // إنشاء عنصر منبثق صغير
+        let popup = document.createElement("div");
+        popup.innerText = msg;
+        popup.style.position = "fixed";
+        popup.style.bottom = "50%";
+        popup.style.left = "50%";
+        popup.style.transform = "translate(-50%, -50%)";
+        popup.style.backgroundColor = "#e8b55a";
+        popup.style.color = "#1a2a2a";
+        popup.style.padding = "15px 25px";
+        popup.style.borderRadius = "50px";
+        popup.style.fontWeight = "bold";
+        popup.style.zIndex = "1000";
+        popup.style.boxShadow = "0 10px 30px rgba(0,0,0,0.3)";
+        popup.style.fontSize = "1.2rem";
+        popup.style.animation = "fadeInUp 0.3s ease";
+        document.body.appendChild(popup);
+        setTimeout(() => {
+          popup.style.opacity = "0";
+          popup.style.transition = "0.3s";
+          setTimeout(() => popup.remove(), 300);
+        }, 2000);
+      }
+
+      // تأثير انفجار كونفيتي مسلي
+      function createConfetti() {
+        for (let i = 0; i < 60; i++) {
+          let conf = document.createElement("div");
+          conf.classList.add("confetti");
+          conf.style.position = "fixed";
+          conf.style.width = Math.random() * 12 + 4 + "px";
+          conf.style.height = Math.random() * 12 + 4 + "px";
+          conf.style.backgroundColor = `hsl(${Math.random() * 60 + 30}, 100%, 60%)`;
+          conf.style.borderRadius = Math.random() > 0.5 ? "50%" : "0%";
+          conf.style.left = Math.random() * window.innerWidth + "px";
+          conf.style.top = "-20px";
+          conf.style.opacity = "0.9";
+          conf.style.pointerEvents = "none";
+          conf.style.zIndex = "999";
+          document.body.appendChild(conf);
+          let animation = conf.animate(
+            [
+              { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+              {
+                transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 720}deg)`,
+                opacity: 0,
+              },
+            ],
+            {
+              duration: Math.random() * 1500 + 1000,
+              easing: "cubic-bezier(0.2, 0.9, 0.4, 1)",
+            },
+          );
+          animation.onfinish = () => conf.remove();
+        }
+      }
+
+      // زر المفاجأة: رسالة + كونفيتي + تغيير لون مؤقت
+      const funBtn = document.getElementById("funButton");
+      funBtn.addEventListener("click", () => {
+        showMessage("🤣 أنت فنان ياعم على! مطير 305 للأبد 🐪🔥");
+        createConfetti();
+        // تغيير لون الخلفية مؤقتاً
+        const orbs = document.querySelectorAll(".orb");
+        orbs.forEach((orb) => {
+          let originalBg = orb.style.background;
+          orb.style.background = "#e8b55a";
+          setTimeout(() => {
+            orb.style.background = originalBg;
+          }, 800);
+        });
+        // إضافة صوت وهمي غير حقيقي لكنه ممتع (تأثير)
+        console.log("🎉 يا سلام عليك يا ابن مطير! 🎉");
+      });
+
+      // تأثير عند تحميل الصفحة
+      document.addEventListener("DOMContentLoaded", () => {
+        const cards = document.querySelectorAll(".card-item");
+        cards.forEach((card, idx) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          setTimeout(
+            () => {
+              card.style.transition = "all 0.5s ease";
+              card.style.opacity = "1";
+              card.style.transform = "translateY(0)";
+            },
+            300 + idx * 100,
+          );
+        });
+        console.log(
+          "🔥 موقع علي السيد عليوه - قبيلة مطير 305 | أنيميشن وفخامة 🔥",
+        );
+      });
+
+      // تأثير Parallax للخلفية
+      window.addEventListener("mousemove", (e) => {
+        const orb1 = document.querySelector(".orb1");
+        const orb2 = document.querySelector(".orb2");
+        if (orb1 && orb2) {
+          let x = e.clientX / window.innerWidth;
+          let y = e.clientY / window.innerHeight;
+          orb1.style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+          orb2.style.transform = `translate(${-x * 15}px, ${-y * 15}px)`;
+        }
+      });
+    </script>
+  </body>
+</html>
